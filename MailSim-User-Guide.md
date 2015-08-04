@@ -1,5 +1,3 @@
-# MailSim User Guide
-
 ### Table of Contents
 - [Overview](#overview)
 
