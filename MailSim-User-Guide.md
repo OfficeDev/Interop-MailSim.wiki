@@ -29,9 +29,10 @@ There are three conceptual components in a MailSim test environment:
 
 - An Outlook-compatible email server with a set of test user accounts and distribution lists.
 
-This initial release of MailSim is shown as Phase 1 in [this architecture diagram](MailSim_Architecture_Diagram.png).
+This initial release of MailSim is shown as Phase 1 in this diagram.
 
-![Architecture diagram](MailSim_Architecture_Diagram.png "MailSim Architecture")
+![MailSim architecture diagram](https://cloud.githubusercontent.com/assets/13560879/9142952/f398fce2-3cf7-11e5-8b5f-80c8ab21fcb4.png)
+
 
 MailSim itself (the "Outlook Control Process") runs on a client machine with an instance of Outlook 2013. Given the input configuration files, MailSim calls Outlook to perform the email message and folder operations, and stores the MailSim process messages in a console log file. As shown in the diagram, Phase 2 will extend this logging to include XML log-based verification tools and reports.
 
