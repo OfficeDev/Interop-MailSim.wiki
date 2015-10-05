@@ -152,7 +152,7 @@ Sequence.xsd defines groups of operations as sequential sets of tasks.
 
 * Similarly, each Task has a Name, an optional Iterations value specifying the number of times to iterate this task, and an optional Sleep value specifying the number of seconds between task iterations. 
 
-* In addition, Sequence.xsd specifies an optional LogFileLocation directory, and optionally whether to disable the Outlook security prompt (DisableOutlookPrompt).
+* In addition, Sequence.xsd specifies an optional LogFileLocation directory.
 
 Note: Each Operation specifies its own optional Count value, and each Task and OperationGroup specifies its own optional Iterations value. For example, an Operation with a Count value of 2, a Task Iterations value of 3, and an OperationGroup Iterations value of 5 will be repeated 30 times in total, with any specified Sleep delays in between. If the Count and Iteration values are not specified, the default is 1.
 
