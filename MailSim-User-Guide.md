@@ -22,35 +22,10 @@
 MailSim (*Mail Simulator*) is a Microsoft Windows command-line tool that automates email operations through Microsoft Outlook 2013, or for Outlook for Office 365. MailSim reads user-defined XML configuration files and creates Outlook traffic, such as test email or folder operations. This test traffic is designed to exercise an Outlook-compatible email server, or an intermediary, in a multi-client environment for extended periods. During execution, MailSim displays client-side process messages, and also stores those messages in log files, for monitoring and troubleshooting.
 
 MailSim interacts with the email server in one of two ways:
-- MailSim controls a local Outlook 2013 client that in turn interacts with an Outlook-compatible server ("OOM" mode). In this case, the solution under test is the server.  See [Local OOM mode](#local-oom-mode).
-- MailSim uses REST API calls to Outlook for Office 365 ("REST" mode). In this case, the solution under test is the "man in the middle" component between MailSim and Office 365. See [Remote REST mode](#remote-rest-mode).
+- MailSim uses the Outlook Object Model (see [Additional resources](#additional-resources)) to control a local Outlook 2013 client ("OOM" mode). This client in turn interacts with an Outlook-compatible server. In this case, the solution under test is the server - see [Local OOM mode](#local-oom-mode).
+- MailSim uses REST API calls to Outlook for Office 365 ("REST" mode). In this case, the solution under test is the "man in the middle" component between MailSim and Office 365 - see [Remote REST mode](#remote-rest-mode).
 
-### Local OOM mode
-
-In the local (OOM) mode, there are three conceptual components in a MailSim test environment:
-
-- The MailSim tool (MailSim.exe), which reads the input files and then controls
-
-- An Outlook client on the same machine as MailSim, configured with a default email profile, which then interacts with
-
-- An Outlook-compatible email server with a set of test user accounts and distribution lists.
-
-This initial release of MailSim is shown as Phase 1 in this diagram.
-
-![MailSim architecture diagram](https://cloud.githubusercontent.com/assets/13560879/9142952/f398fce2-3cf7-11e5-8b5f-80c8ab21fcb4.png)
-
-
-MailSim itself (the "Outlook Control Process") runs on a client machine with an instance of Outlook 2013. Given the input configuration files, MailSim calls Outlook to perform the email message and folder operations, and stores the MailSim process messages in a console log file. As shown in the diagram, Phase 2 will extend this logging to include XML log-based verification tools and reports.
-
-There can be many client machines for a single email server.  The clients are independent and do not interact except through email – each Outlook client connects directly with the email server under test.
-
-MailSim uses the Outlook Object Model (see [Additional resources](#additional-resources)) to execute operations on an Outlook instance. 
-
-### Remote REST mode
-
-### Common overview
-
-The operations are called in the order in which they are defined in the configuration files, and can be iterated with specified delays between iterations. All operations are repeatable, except those with randomly selected recipients or attachments. 
+MailSim operations are called in the order in which they are defined in the configuration files, and can be iterated with specified delays between iterations. All operations are repeatable, except those with randomly selected recipients or attachments. 
 
 There are two types of MailSim XML input configuration files, one that defines individual test *operations*, such as sending a reply with an attachment, and one that defines *control sequences* for calling those operations, such as repeating the operation a number of times. The combination of an operation file and a sequence file is called a *test profile*. There can be many test profiles on one MailSim client, and test profiles can be different for each client. Each operation and sequence has configuration options for its name, type, duration, scale, order, format, and repetition – see [Creating MailSim test profiles](#creating-mailsim-test-profiles) and [MailSim operations](#mailsim-operations).
 
@@ -73,6 +48,43 @@ Here is an example operation and its control sequence:
 ```
 
 The above example defines an operation `OpMailSendToBob` that sends one email to "Bob TestUser" and then waits 5 seconds for latency. In the operation group `SendBobMail5Times`, that operation is repeated 5 times, with two minutes’ delay in between repetitions.
+
+### Local OOM mode
+
+In the local (OOM) mode, there are three conceptual components in a MailSim test environment:
+
+- The MailSim tool (MailSim.exe), which reads the input files and then controls
+
+- An Outlook client on the same machine as MailSim, configured with a default email profile, which then interacts with
+
+- An Outlook-compatible email server with a set of test user accounts and distribution lists.
+
+This initial release of MailSim is shown as Phase 1 in this diagram.
+
+![MailSim architecture diagram - OOM mode](https://cloud.githubusercontent.com/assets/13560879/9142952/f398fce2-3cf7-11e5-8b5f-80c8ab21fcb4.png)
+
+MailSim itself (the "Outlook Control Process") runs on a client machine with an instance of Outlook 2013. Given the input configuration files, MailSim calls Outlook to perform the email message and folder operations, and stores the MailSim process messages in a console log file. As shown in the diagram, Phase 2 will extend this logging to include XML log-based verification tools and reports.
+
+There can be many client machines for a single email server.  The clients are independent and do not interact except through email – each Outlook client connects directly with the email server under test.
+
+MailSim uses the Outlook Object Model (see [Additional resources](#additional-resources)) to execute operations on an Outlook instance. 
+
+### Remote REST mode
+
+In the remote (REST) mode, the components in a MailSim test environment are different from those in the [local OOM mode](#local-oom-mode), as shown in the following diagrams.
+
+![MailSim architecture diagram - area of differences between OOM and REST modes]()
+
+![Downward arrow]()
+
+![MailSim architecture diagram - REST mode]()
+
+- The MailSim tool (MailSim.exe), which reads the input files and then uses the REST API to call
+
+- An Outlook for Office 365 user account.
+
+
+
 
 ### Change History
 
