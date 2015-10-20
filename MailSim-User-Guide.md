@@ -73,13 +73,13 @@ MailSim uses the Outlook Object Model (see [Additional resources](#additional-re
 
 In the remote (REST) mode, the components in a MailSim test environment are different from those in the [local OOM mode](#local-oom-mode), as shown in the following diagrams.
 
-![MailSim architecture diagram - area of differences between OOM and REST modes]()
+![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10621609/b4c39e4a-7736-11e5-889e-00c2f145be22.png)
 
-![Downward arrow]()
+![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10621618/bbdbc856-7736-11e5-9021-7d88d1315476.png)
 
-![MailSim architecture diagram - REST mode]()
+![MailSim architecture diagram - REST mode](https://cloud.githubusercontent.com/assets/13560879/10621623/c149e016-7736-11e5-8b06-93c22613ae40.png)
 
-- The MailSim tool (MailSim.exe), which reads the input files and then uses the REST API to call
+- The MailSim tool (MailSim.exe) still reads the input files, but then uses the REST API to call
 
 - An Outlook for Office 365 user account.
 
