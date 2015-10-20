@@ -89,7 +89,7 @@ In the remote (REST) mode, the components in a MailSim test environment are diff
 ### Change History
 
 July 31 2015 - Initial release  
-November 1 2015 - Added REST interface information
+October 31 2015 - Added REST interface information
 
 ## Prerequisites
 
