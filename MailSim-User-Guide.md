@@ -75,7 +75,7 @@ In the remote (REST) mode, the components in a MailSim test environment are diff
 
 ![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10621609/b4c39e4a-7736-11e5-889e-00c2f145be22.png)
 
-![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10621618/bbdbc856-7736-11e5-9021-7d88d1315476.png)
+![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10622028/5b6b47be-7739-11e5-827a-c17f567d861f.png)
 
 ![MailSim architecture diagram - REST mode](https://cloud.githubusercontent.com/assets/13560879/10621623/c149e016-7736-11e5-8b06-93c22613ae40.png)
 
@@ -97,11 +97,11 @@ To use MailSim, you will need the following:
 
 - The MailSim package, which includes the executable and sample files
 
-  *  You will need to create one or more test profiles, and optionally a set of test attachments – see Creating MailSim test profiles.
+  *  You will need to create one or more test profiles, and optionally a set of test attachments – see [Creating MailSim test profiles](#creating-mailsim-test-profiles).
 
 - A Microsoft Outlook 2013 client on the MailSim machine
 
-  * The Outlook client should be configured with a default profile and connected to the email server under test – see Creating Outlook clients.
+  * The Outlook client should be configured with a default profile and connected to the email server under test – see [Creating Outlook clients](#creating-outlook-clients).
 
   * **Note:** The client must have [Microsoft .NET Framework version 4.5](http://www.microsoft.com/en-us/download/details.aspx?id=30653) installed.
 
