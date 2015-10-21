@@ -21,7 +21,7 @@
 
 MailSim (*Mail Simulator*) is a Microsoft Windows command-line tool that automates email operations through Microsoft Outlook 2013, or for Outlook for Office 365. MailSim reads user-defined XML configuration files and creates Outlook traffic, such as test email or folder operations. This test traffic is designed to exercise an Outlook-compatible email server, or an intermediary, in a multi-client environment for extended periods. During execution, MailSim displays client-side process messages, and also stores those messages in log files, for monitoring and troubleshooting.
 
-MailSim interacts with the email server in one of two ways:
+MailSim contacts an email server in one of two ways:
 - MailSim uses the Outlook Object Model (see [Additional resources](#additional-resources)) to control a local Outlook 2013 client ("OOM" mode). This client in turn interacts with an Outlook-compatible server. In this case, the solution under test is the server - see [Local OOM mode](#local-oom-mode).
 - MailSim uses REST API calls to Outlook for Office 365 ("REST" mode). In this case, the solution under test is the "man in the middle" component between MailSim and Office 365 - see [Remote REST mode](#remote-rest-mode).
 
