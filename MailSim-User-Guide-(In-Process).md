@@ -494,7 +494,7 @@ There are significant code changes since the first release to implement the new 
   * The HTTP provider does everything, including authentication, through raw HTTP requests and responses.
   * The SDK provider calls the Microsoft Office365 SDK library, which in turn sends HTTP requests and handles HTTP responses. 
 
---- There are currently two exceptions to calling the SDK: getting the count of mail items and getting the count of subfolders, both of which are done via raw HTTP calls. In a future SDK implementation, these exceptions will not be needed.
+   There are currently two exceptions to calling the SDK: getting the count of mail items and getting the count of subfolders, both of which are done via raw HTTP calls. In a future SDK implementation, these exceptions will not be needed.
 
 **Note:** There are two features in the OOM provider that have not been yet implemented by the HTTP or SDK providers, but will be in a future implementation:
 - Attaching a mail item to an email. This feature is not currently used by any provider. File attachments are supported by all providers and can be used when generating traffic.
