@@ -490,16 +490,17 @@ System.Runtime.InteropServices.COMException (0x80004005): Outlook does not recog
 There are significant code changes since the first release to implement the new interfaces:
 - There is now an API contract for all interfaces in MailSim/Common/Contracts
 - We’ve added two new providers of the MailSim interface (HTTP and SDK). These new providers use the Office365 REST API – see the [Outlook Mail REST API reference](https://msdn.microsoft.com/office/office365/API/mail-rest-operations).
+  * Since we are not currently using a discovery service, the example base URI is hardcoded to the following: `https://outlook.office.com/api/v1.0/me`
   * The HTTP provider does everything, including authentication, through raw HTTP requests and responses.
   * The SDK provider calls the Microsoft Office365 SDK library, which in turn sends HTTP requests and handles HTTP responses. 
----There are currently two exceptions to calling the SDK: getting the count of mail items and getting the count of subfolders, both of which are done via raw HTTP calls. In a future SDK implementation, these exceptions will not be needed.
-  * Since we are not currently using a discovery service, the example base URI is hardcoded to the following: `https://outlook.office.com/api/v1.0/me`
+
+--- There are currently two exceptions to calling the SDK: getting the count of mail items and getting the count of subfolders, both of which are done via raw HTTP calls. In a future SDK implementation, these exceptions will not be needed.
 
 **Note:** There are two features in the OOM provider that have not been yet implemented by the HTTP or SDK providers, but will be in a future implementation:
 - Attaching a mail item to an email. This feature is not currently used by any provider. File attachments are supported by all providers and can be used when generating traffic.
 - Notifications of events. This feature is currently only used internally by the OOM provider.
 
-The current REST implementation does not yet use the [Office 365 unified API](https://msdn.microsoft.com/en-us/office/office365/howto/office-365-unified-api-overview), as it is still in preview. When the unified API is released, conforming to it should be straightforward. 
+**Note:** The current REST implementation does not yet use the [Office 365 unified API](https://msdn.microsoft.com/en-us/office/office365/howto/office-365-unified-api-overview), as it is still in preview. When the unified API is released, conforming to it should be straightforward. 
 
 ## Questions and comments
 
