@@ -13,6 +13,8 @@
 
 - [Debugging output](#debugging-output)
 
+- [Under the hood](#under-the-hood)
+
 - [Questions and comments](#questions-and-comments)
 
 - [Additional resources](#additional-resources)
