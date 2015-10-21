@@ -23,7 +23,7 @@ MailSim (*Mail Simulator*) is a Microsoft Windows command-line tool that automat
 
 MailSim contacts an email server in one of two ways:
 - MailSim uses the Outlook Object Model (see [Additional resources](#additional-resources)) to control a local Outlook 2013 client ("OOM" mode). This client in turn interacts with an Outlook-compatible server. In this case, the solution under test is the server - see [Local OOM mode](#local-oom-mode).
-- MailSim uses REST API calls to Outlook for Office 365 ("REST" mode). In this case, the solution under test is the "man in the middle" component between MailSim and Office 365 - see [Remote REST mode](#remote-rest-mode).
+- MailSim uses REST calls to Outlook for Office 365 ("REST" mode). In this case, the solution under test is the "man in the middle" component between MailSim and Office 365 - see [Remote REST mode](#remote-rest-mode).
 
 There are three types of MailSim XML input files:
 1. A single master configuration file `Options.config` that determines the MailSim mode and related information.
@@ -59,9 +59,9 @@ The above example defines an operation `OpMailSendToBob` that sends one email to
 
 **Note:** Operations and sequences are performed the same way for both OOM and REST modes. The only difference is in the initial connection.
 
-### Local OOM mode
+### Outlook 2013 OOM mode
 
-In the local (OOM) mode, there are three conceptual components in a MailSim test environment:
+In this mode, there are three conceptual components in a MailSim test environment:
 
 - The MailSim tool (MailSim.exe), which reads the input files and then controls
 
@@ -69,7 +69,7 @@ In the local (OOM) mode, there are three conceptual components in a MailSim test
 
 - An Outlook-compatible email server with a set of test user accounts and distribution lists.
 
-This initial release of MailSim is shown as Phase 1 in this diagram.
+The current release of MailSim is shown as Phase 1 in this diagram.
 
 ![MailSim architecture diagram - OOM mode](https://cloud.githubusercontent.com/assets/13560879/9142952/f398fce2-3cf7-11e5-8b5f-80c8ab21fcb4.png)
 
@@ -79,22 +79,21 @@ There can be many client machines for a single email server.  The clients are in
 
 MailSim uses the Outlook Object Model (see [Additional resources](#additional-resources)) to execute operations on an Outlook instance. 
 
-### Remote REST mode
+### Office 365 REST mode
 
-In the remote (REST) mode, the components in a MailSim test environment are different from those in the [local OOM mode](#local-oom-mode), as shown in the following diagrams.
+In this mode, the components in a MailSim test environment are different from those in the [local OOM mode](#local-oom-mode), as shown in the following diagrams.
 
 - The MailSim tool (MailSim.exe) still reads the input files, but then uses REST calls to
 
 - An Outlook for Office 365 user account.
 
-![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10621609/b4c39e4a-7736-11e5-889e-00c2f145be22.png)
+![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10652106/8f1fef5e-7808-11e5-8989-be3fff2433cd.png)
 
 ![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10622028/5b6b47be-7739-11e5-827a-c17f567d861f.png)
 
 ![MailSim architecture diagram - REST mode](https://cloud.githubusercontent.com/assets/13560879/10621623/c149e016-7736-11e5-8b06-93c22613ae40.png)
 
-
-
+**Note:** The new REST interface has two providers, one using direct HTTP requests and responses, and one using the Office365 SDK to generate and receive HTTP requests and responses – see [REST prerequisites](#rest-prerequisites) and [Under the Hood](#under-the-hood).
 
 ### Change History
 
@@ -103,12 +102,15 @@ October 31 2015 - Added REST interface information
 
 ## Prerequisites
 
-To use MailSim, you will need the following:
+To use MailSim, you will need the MailSim package, which includes the executable and sample files
+-  You will need to create one or more test profiles, and optionally a set of test attachments – see [Creating MailSim test profiles](#creating-mailsim-test-profiles).
+- See also [OOM Prerequisites](#oom-prerequisites) and [REST Prerequisites](#rest-prerequisites).
 
-- The MailSim package, which includes the executable and sample files
+### OOM Prerequisites
 
-  *  You will need to create one or more test profiles, and optionally a set of test attachments – see [Creating MailSim test profiles](#creating-mailsim-test-profiles).
+In the `Options.config` file, set the ProviderType to OOM, and optionally set DisableOutlookPrompts.
 
+For OOM mode, you'll also need:
 - A Microsoft Outlook 2013 client on the MailSim machine
 
   * The Outlook client should be configured with a default profile and connected to the email server under test – see [Creating Outlook clients](#creating-outlook-clients).
@@ -120,6 +122,15 @@ To use MailSim, you will need the following:
   * You will need to create a separate email environment for running MailSim, including a set of test users in the global address list and some distribution groups – see [Provisioning an Outlook-compatible email server](#provisioning-an-outlook-compatible-email-server).
 
   * **Note:**  Do not run MailSim operations in your regular email environment, as the generated traffic can be substantial.
+
+
+### REST Prerequisites
+
+For REST mode, you'll also need:
+- A Microsoft Office 365 acccount
+  * In the `Options.config` file, set the ProviderType to either HTTP or SDK, and set the account's UserName and Password.
+
+**Note:** To use REST mode, the MailSim application must be registered in the Active Directory for your account. The ClientID and RedirectURI specified during registration are used by the app during authentication to get access tokens and to refresh expiring tokens. For more information, see [Understanding authentication with Office 365 APIs](https://msdn.microsoft.com/en-us/office/office365/howto/common-app-authentication-tasks) and [Manually register your app with Azure AD so it can access Office 365 APIs](https://msdn.microsoft.com/en-us/office/office365/howto/add-common-consent-manually).
 
 ## Setting up MailSim
 
