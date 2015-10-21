@@ -128,7 +128,6 @@ For OOM mode, you'll also need:
 
   * **Note:**  Do not run MailSim operations in your regular email environment, as the generated traffic can be substantial.
 
-
 ### REST Prerequisites
 
 For REST mode, you'll also need a Microsoft Office 365 account.
@@ -137,21 +136,26 @@ For REST mode, you'll also need a Microsoft Office 365 account.
 
 ## Setting up MailSim
 
-Each of the three components of the MailSim test environment requires some setup, as described in the following sections:
+* To set up local client (OOM) mode, follow the steps below.
+* To set up Office 365 (REST) mode, just follow the [REST Prerequisites](#rest-prerequisites), then create one or more test profiles - see [Creating MailSim test profiles](#creating-mailsim-test-profiles).
 
-* [Provisioning an Outlook-compatible email server](#provisioning-an-outlook-compatible-email-server)
+### Setting up MailSim for OOM mode
 
-* [Creating Outlook clients](#creating-outlook-clients)
+Each of the three components of the MailSim OOM test environment requires some setup, as described in the following sections:
 
-* [Creating MailSim test profiles](#creating-mailsim-test-profiles)
+- [Provisioning an Outlook-compatible email server](#provisioning-an-outlook-compatible-email-server)
 
-### Provisioning an Outlook-compatible email server
+- [Creating Outlook clients](#creating-outlook-clients)
+
+- [Creating MailSim test profiles](#creating-mailsim-test-profiles)
+
+#### Provisioning an Outlook-compatible email server
 
 The email server will need a set of test user accounts, and a set of associated distribution groups with varying numbers of test users. 
 
 The number of test users and sizes of distribution groups should be configured to approximate the eventual real traffic expected in the production email environment.
 
-### Creating Outlook clients
+#### Creating Outlook clients
 
 To create an Outlook client on the MailSim machine, you can either use an existing Outlook 2013 instance, or install Outlook 2013 (32-bit).
 
@@ -169,7 +173,7 @@ To create an Outlook client on the MailSim machine, you can either use an existi
 
   4. Click Options, select Set as default profile, and then click OK.
 
-### Creating MailSim test profiles
+## Creating MailSim test profiles
 
 If needed in your environment, create a set of test attachment files on the MailSim machine. The files can be of any type and any size needed for a realistic simulation.
 
@@ -488,13 +492,12 @@ System.Runtime.InteropServices.COMException (0x80004005): Outlook does not recog
 ## Under the hood
 
 There are significant code changes since the first release to implement the new interfaces:
-- There is now an API contract for all interfaces in MailSim/Common/Contracts
+- There is now an API contract for all interfaces in MailSim/Common/Contracts.
 - We’ve added two new providers of the MailSim interface (HTTP and SDK). These new providers use the Office365 REST API – see the [Outlook Mail REST API reference](https://msdn.microsoft.com/office/office365/API/mail-rest-operations).
-  * Since we are not currently using a discovery service, the example base URI is hardcoded to the following: `https://outlook.office.com/api/v1.0/me`
-  * The HTTP provider does everything, including authentication, through raw HTTP requests and responses.
-  * The SDK provider calls the Microsoft Office365 SDK library, which in turn sends HTTP requests and handles HTTP responses. 
-
-   There are currently two exceptions to calling the SDK: getting the count of mail items and getting the count of subfolders, both of which are done via raw HTTP calls. In a future SDK implementation, these exceptions will not be needed.
+- Since we are not currently using a discovery service, the example base URI is hardcoded to the following: `https://outlook.office.com/api/v1.0/me`
+- The HTTP provider does everything, including authentication, through raw HTTP requests and responses.
+- The SDK provider calls the Microsoft Office365 SDK library, which in turn sends HTTP requests and handles HTTP responses. 
+  * There are currently two exceptions to calling the SDK: getting the count of mail items and getting the count of subfolders, both of which are done via raw HTTP calls. In a future SDK implementation, these exceptions will not be needed.
 
 **Note:** There are two features in the OOM provider that have not been yet implemented by the HTTP or SDK providers, but will be in a future implementation:
 - Attaching a mail item to an email. This feature is not currently used by any provider. File attachments are supported by all providers and can be used when generating traffic.
