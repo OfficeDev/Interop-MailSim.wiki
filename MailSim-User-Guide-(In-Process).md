@@ -92,7 +92,7 @@ In this mode, the components in a MailSim test environment are different from th
 
 ![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10652106/8f1fef5e-7808-11e5-8989-be3fff2433cd.png)
 
-![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10622028/5b6b47be-7739-11e5-827a-c17f567d861f.png)
+![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10652965/93013446-780f-11e5-9a0f-30e9b852da41.png)
 
 ![MailSim architecture diagram - REST mode](https://cloud.githubusercontent.com/assets/13560879/10621623/c149e016-7736-11e5-8b06-93c22613ae40.png)
 
