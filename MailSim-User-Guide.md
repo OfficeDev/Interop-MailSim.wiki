@@ -39,7 +39,7 @@ The combination of an operation file and a sequence file is called a *test profi
 
 MailSim operations are called in the order in which they are defined in the configuration files, and can be iterated with specified delays between iterations. All operations are repeatable, except those with randomly selected recipients or attachments. 
 
-Here is an example operation and its control sequence:
+Here is an example operation and its control sequence, in this case using OOM mode:
 ```
     (defined in Options.config)
 <MailSimOptions>
@@ -94,7 +94,7 @@ In this mode, the components in a MailSim test environment are different from th
 - An intermediate component to
 - An Office 365 user account.
 
-![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10652106/8f1fef5e-7808-11e5-8989-be3fff2433cd.png)
+![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10653620/071102f2-7816-11e5-9798-e7df3a1eded7.png)
 
 ![Downward arrow](https://cloud.githubusercontent.com/assets/13560879/10653002/02d8565a-7810-11e5-838a-4429f0e76c8f.png)
 
