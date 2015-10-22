@@ -28,6 +28,7 @@ MailSim contacts an email server in one of two ways:
 - MailSim uses REST API calls to Office 365 ("REST" mode). In this case, the solution under test is the "man in the middle" component between MailSim and Office 365 - see [Office 365 REST mode](#office-365-rest-mode).
 
 There are three types of MailSim XML input files:
+
 1. A single master configuration file `Options.config` that determines the MailSim mode and related information.
 
 2. One or more files that define individual test *operations*, such as sending a reply with an attachment.
