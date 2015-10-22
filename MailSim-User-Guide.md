@@ -86,13 +86,13 @@ MailSim uses the Outlook Object Model (see [Additional resources](#additional-re
 
 ### Office 365 REST mode
 
-MailSim has implemented a Representational State Transfer (REST) interface for interacting with Office 365 servers. Rather than going through a local instance of Outlook using the Outlook Object Model (OOM), MailSim REST uses the new Outlook REST APIs to access an Office 365 user account. The “Man in the Middle” solution under test in such a scenario can be a network device such as a network accelerator, a virus scanner, or a compliance enforcer. 
+MailSim has implemented a Representational State Transfer (REST) interface for interacting with Office 365 servers. Rather than going through a local instance of Outlook using the Outlook Object Model (OOM), MailSim REST uses the new [Outlook REST APIs](https://msdn.microsoft.com/office/office365/API/mail-rest-operations) to access an Office 365 user account. The “Man in the Middle” solution under test in such a scenario can be a network device such as a network accelerator, a virus scanner, or a compliance enforcer. 
 
 In this mode, the components in a MailSim test environment are different from those in the [local OOM mode](#local-oom-mode), as shown in the following diagrams.
 
 - The MailSim tool (MailSim.exe) still reads the input files, but then uses REST calls through
 - An intermediate component to
-- An Outlook for Office 365 user account.
+- An Office 365 user account.
 
 ![MailSim architecture diagram - area of differences between OOM and REST modes](https://cloud.githubusercontent.com/assets/13560879/10652106/8f1fef5e-7808-11e5-8989-be3fff2433cd.png)
 
